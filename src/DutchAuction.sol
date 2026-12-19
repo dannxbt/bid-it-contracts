@@ -398,11 +398,16 @@ contract DutchAuction is ReentrancyGuard, Pausable, Ownable, AutomationCompatibl
     /**
      * @notice Chainlink Automation: Check if upkeep is needed
      */
-    function checkUpkeep(bytes calldata /* checkData */ )
+    function checkUpkeep(
+        bytes calldata /* checkData */
+    )
         external
         view
         override
-        returns (bool upkeepNeeded, bytes memory /* performData */ )
+        returns (
+            bool upkeepNeeded,
+            bytes memory /* performData */
+        )
     {
         upkeepNeeded = (startTime != 0) // auction has started
             && !auctionEnded // auction hasn't ended yet
@@ -413,7 +418,12 @@ contract DutchAuction is ReentrancyGuard, Pausable, Ownable, AutomationCompatibl
     /**
      * @notice Chainlink Automation: Perform the upkeep
      */
-    function performUpkeep(bytes calldata /* performData */ ) external override {
+    function performUpkeep(
+        bytes calldata /* performData */
+    )
+        external
+        override
+    {
         if (startTime == 0) revert AuctionNotStarted();
         if (auctionEnded) revert AuctionAlreadyEnded();
         if (block.timestamp < endTime && getRemainingTokens() > 0) revert AuctionNotEnded();
